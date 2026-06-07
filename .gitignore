@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Build
+dist/
+apps/web/dist/
+*.egg-info/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test / coverage
+coverage/
+.pytest_cache/
+htmlcov/
+
+# Database local
+*.sqlite3
+apps/api/data/*.db
+apps/api/logs/*.log
+apps/api/logs/*.log.*
+postgres-data/
+
+# Secrets / keys
+*.pem
+*.key
+credentials.json
+
+# Generated QR packs (may contain project names)
+qr-pack/
+exports/

@@ -1,0 +1,55 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: nordreview
+      POSTGRES_PASSWORD: nordreview
+      POSTGRES_DB: nordreview
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nordreview -d nordreview"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      ENV: development
+      DATABASE_URL: postgresql+asyncpg://nordreview:nordreview@postgres:5432/nordreview
+      NORDREVIEW_CORS_ORIGINS: http://localhost:5173,http://localhost:3000
+      JWT_SECRET: dev-only-change-in-production-32bytes!!
+      TOKEN_ENCRYPTION_KEY: dev-only-change-in-production-32bytes!!
+    volumes:
+      - ./apps/api:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: uvicorn nordreview_api.main:app --host 0.0.0.0 --port 8000 --reload
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000
+    volumes:
+      - ./apps/web:/app/apps/web
+      - ./packages:/app/packages
+      - ./brand:/app/brand
+      - /app/node_modules
+    depends_on:
+      - api
+    command: npm run dev -w @nordreview/web -- --host 0.0.0.0
+
+volumes:
+  postgres-data:

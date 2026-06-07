@@ -1,0 +1,20 @@
+/**
+ * NordReview / NordFox brand tokens — see docs/BRAND.md
+ */
+:root {
+  --nr-bg-app: #0f1419;
+  --nr-bg-surface: #1a2332;
+  --nr-text-primary: #eef2f7;
+  --nr-text-muted: #8fa3bc;
+  --nr-accent: #2d6cdf;
+  --nr-accent-hover: #3d7cef;
+  --nr-screenshot-badge: #e85d04;
+  --nr-draw-red: #e63946;
+  --nr-draw-yellow: #f4d03f;
+  --nr-draw-white: #ffffff;
+  --nr-error: #e63946;
+  --nr-success: #2ecc71;
+  --nr-radius: 10px;
+  --nr-touch-min: 44px;
+  --nr-font: 'Inter', system-ui, -apple-system, sans-serif;
+}
